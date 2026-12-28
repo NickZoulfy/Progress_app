@@ -1,0 +1,12 @@
+/home/nickzoulf/progress app/ProgressApp.Core/bin/Debug/net10.0/ProgressApp.Core.deps.json
+/home/nickzoulf/progress app/ProgressApp.Core/bin/Debug/net10.0/ProgressApp.Core.dll
+/home/nickzoulf/progress app/ProgressApp.Core/bin/Debug/net10.0/ProgressApp.Core.pdb
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.GeneratedMSBuildEditorConfig.editorconfig
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.AssemblyInfoInputs.cache
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.AssemblyInfo.cs
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.csproj.CoreCompileInputs.cache
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.dll
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/refint/ProgressApp.Core.dll
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ProgressApp.Core.pdb
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/ref/ProgressApp.Core.dll
+/home/nickzoulf/progress app/ProgressApp.Core/obj/Debug/net10.0/Progress.F50978B0.Up2Date

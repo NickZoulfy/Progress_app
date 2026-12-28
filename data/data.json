@@ -1,0 +1,25 @@
+{
+  "Notes": "hiii\n",
+  "Goals": [
+    {
+      "Id": "fdf319e3f580493ba8350a7380aeddb3",
+      "Name": "logistics",
+      "Current": 7,
+      "Target": 10,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0.7
+    }
+  ],
+  "Gym": [],
+  "Columns": [
+    1,
+    1.3,
+    1.3
+  ],
+  "LeftRows": [
+    1,
+    2
+  ],
+  "UpdatedUtc": "2026-12-28T19:45:04.5451801Z"
+}

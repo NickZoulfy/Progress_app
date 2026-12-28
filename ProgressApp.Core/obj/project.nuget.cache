@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "y61/sjmZf4Q=",
+  "success": true,
+  "projectFilePath": "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj",
+  "expectedPackageFiles": [
+    "/home/nickzoulf/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.16/microsoft.aspnetcore.app.ref.10.0.16.nupkg.sha512"
+  ],
+  "logs": []
+}
