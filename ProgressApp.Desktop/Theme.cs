@@ -26,6 +26,50 @@ public static class Ui
         TextTrimming = TextTrimming.CharacterEllipsis
     };
 
+    // A text box without a frame or background, to type straight onto a tile
+    public static TextBox Bare(TextBox box)
+    {
+        box.Background = Brushes.Transparent;
+        box.BorderThickness = new Thickness(0);
+        box.Padding = new Thickness(0);
+        box.MinWidth = 0;
+        box.MinHeight = 0;
+        box.Resources["TextControlBackgroundPointerOver"] = Brushes.Transparent;
+        box.Resources["TextControlBackgroundFocused"] = Brushes.Transparent;
+        box.Resources["TextControlBorderThemeThicknessFocused"] = new Thickness(0);
+        return box;
+    }
+
+    // An empty space in the "add" row at the end of a list
+    public static TextBox Blank(string placeholder) => new()
+    {
+        PlaceholderText = placeholder,
+        MinWidth = 0,
+        MinHeight = 30,
+        CornerRadius = new CornerRadius(8),
+        BorderBrush = Line,
+        VerticalContentAlignment = VerticalAlignment.Center
+    };
+
+    // Pressing Enter in any of the boxes does the same as the Add button
+    public static void OnEnter(Action action, params TextBox[] boxes)
+    {
+        foreach (var box in boxes)
+            box.KeyDown += (_, e) =>
+            {
+                if (e.Key != Avalonia.Input.Key.Enter) return;
+                e.Handled = true;
+                action();
+            };
+    }
+
+    // A list that scrolls when it does not fit its tile
+    public static ScrollViewer Scrolling(Control list) => new()
+    {
+        Content = new Border { Padding = new Thickness(0, 0, 10, 0), Child = list },
+        HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+    };
+
     public static Button SmallButton(string text, Action click)
     {
         var button = new Button
@@ -42,16 +86,34 @@ public static class Ui
         return button;
     }
 
-    public static Border Card(string title, Control content)
+    public static Border Card(string title, Control content, Control? corner = null) =>
+        Card(Label(title, 16, bold: true), content, corner);
+
+    public static Border Card(Control heading, Control content, Control? corner = null)
     {
-        var heading = Label(title, 16, bold: true);
         heading.Margin = new Thickness(0, 0, 0, 12);
-        DockPanel.SetDock(heading, Dock.Top);
+
+        // The title, with an optional extra in the top right corner
+        var header = new DockPanel();
+        if (corner is not null)
+        {
+            corner.Margin = new Thickness(0, 0, 0, 12);
+            DockPanel.SetDock(corner, Dock.Right);
+            header.Children.Add(corner);
+        }
+        header.Children.Add(heading);
+        DockPanel.SetDock(header, Dock.Top);
 
         var panel = new DockPanel();
-        panel.Children.Add(heading);
+        panel.Children.Add(header);
         panel.Children.Add(content);
 
+        return Frame(panel);
+    }
+
+    // The rounded tile itself, without a title
+    public static Border Frame(Control content)
+    {
         return new Border
         {
             Background = Tile,
@@ -60,7 +122,7 @@ public static class Ui
             CornerRadius = new CornerRadius(14),
             Padding = new Thickness(16),
             ClipToBounds = true,
-            Child = panel
+            Child = content
         };
     }
 }

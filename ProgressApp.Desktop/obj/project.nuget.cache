@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "56LQwYPJQOE=",
+  "dgSpecHash": "rtpQwqm1KW4=",
   "success": true,
-  "projectFilePath": "/home/nickzoulf/progress app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
+  "projectFilePath": "/home/nickzoulf/progress_app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
   "expectedPackageFiles": [
     "/home/nickzoulf/.nuget/packages/avalonia/12.2.2/avalonia.12.2.2.nupkg.sha512",
     "/home/nickzoulf/.nuget/packages/avalonia.angle.windows.natives/2.1.27548.20260419/avalonia.angle.windows.natives.2.1.27548.20260419.nupkg.sha512",

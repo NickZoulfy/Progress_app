@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProgressApp.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f88afd8ff2c6d861df3e263196059da3e425e31b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProgressApp.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProgressApp.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

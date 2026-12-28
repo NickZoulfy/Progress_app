@@ -1,25 +1,145 @@
 {
-  "Notes": "hiii\n",
+  "Notes": "",
+  "NoteList": [
+    {
+      "Id": "22529bfd5e634a4aa69e7815102f9f7b",
+      "Title": "",
+      "Text": "",
+      "IsEmpty": true
+    },
+    {
+      "Id": "6321658e621f4715bba9edbe4b605c1a",
+      "Title": "heyy",
+      "Text": "",
+      "IsEmpty": false
+    },
+    {
+      "Id": "a28afda99eab4f36b9a4c2024f2e92da",
+      "Title": "haihaishaisa",
+      "Text": "",
+      "IsEmpty": false
+    },
+    {
+      "Id": "62b0d1b05d854e9eb07f5e82e9a2e83d",
+      "Title": "omg ",
+      "Text": "",
+      "IsEmpty": false
+    },
+    {
+      "Id": "a5a2cd2fcd2e4fa59f5e8e14d4eae123",
+      "Title": "Test",
+      "Text": "hiii\n",
+      "IsEmpty": false
+    }
+  ],
   "Goals": [
     {
       "Id": "fdf319e3f580493ba8350a7380aeddb3",
       "Name": "logistics",
-      "Current": 7,
+      "Current": 6,
       "Target": 10,
       "Step": 1,
       "Unit": "",
-      "Progress": 0.7
+      "Progress": 0.6
+    },
+    {
+      "Id": "e211783a26b7463e9b129b25051f86da",
+      "Name": "be good",
+      "Current": 0,
+      "Target": 2,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0
     }
   ],
   "Gym": [],
+  "Sleep": {
+    "2026-12-29": 6
+  },
+  "Habits": [
+    {
+      "Id": "17d8fe1c18414b26b64ccbba6046bebd",
+      "Name": "pushups",
+      "Done": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "Id": "44a6d03f77da4ec8a48979689a6a9cc2",
+      "Name": "boke",
+      "Done": [
+        "2026-12-29"
+      ]
+    }
+  ],
+  "Streaks": [
+    {
+      "Id": "5a94b581d3f74e1f863fb59fa16d06ce",
+      "Name": "no reels before bed",
+      "Done": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "Id": "23972355cb104bc39786489dd05ef03b",
+      "Name": "heuu",
+      "Done": [
+        "2026-12-29"
+      ]
+    }
+  ],
+  "Reading": {
+    "Book": "\u0395\u03C0\u03B9\u03C3\u03C4\u03BF\u03BB\u03B5\u03C2 \u03C3\u03B5 \u03BC\u03B9\u03B1 \u03BD\u03B5\u03B1\u03C1\u03B7 \u03BC\u03B1\u03B8\u03B7\u03BC\u03B1\u03C4\u03B9\u03BA\u03BF",
+    "Pages": {
+      "2026-12-29": 15
+    }
+  },
+  "Workouts": [
+    {
+      "Id": "417888a15be643b38e4789db67e6ad4c",
+      "Day": "2026-12-29",
+      "Type": "Gym",
+      "Lifts": [
+        {
+          "Name": "pushups",
+          "WeightKg": null,
+          "Reps": [
+            7
+          ]
+        }
+      ],
+      "Name": "",
+      "Minutes": 0,
+      "Tag": ""
+    },
+    {
+      "Id": "c3c624da9e67442eae6dda84d5441b23",
+      "Day": "2026-12-29",
+      "Type": "Exercise",
+      "Lifts": [],
+      "Name": "biciklie",
+      "Minutes": 120,
+      "Tag": "#cycling"
+    }
+  ],
   "Columns": [
+    524,
+    678,
+    686
+  ],
+  "RightRows": [
     1,
-    1.3,
+    1
+  ],
+  "LeftSizes": [
+    1,
+    1.7,
     1.3
   ],
-  "LeftRows": [
-    1,
-    2
+  "MiddleSizes": [
+    1.1,
+    0.8,
+    1.1
   ],
-  "UpdatedUtc": "2026-12-28T19:45:04.5451801Z"
+  "UpdatedUtc": "2026-12-28T23:45:38.7601242Z"
 }

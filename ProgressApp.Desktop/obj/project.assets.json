@@ -1421,11 +1421,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/nickzoulf/progress app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
+      "projectUniqueName": "/home/nickzoulf/progress_app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
       "projectName": "ProgressApp.Desktop",
-      "projectPath": "/home/nickzoulf/progress app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
+      "projectPath": "/home/nickzoulf/progress_app/ProgressApp.Desktop/ProgressApp.Desktop.csproj",
       "packagesPath": "/home/nickzoulf/.nuget/packages/",
-      "outputPath": "/home/nickzoulf/progress app/ProgressApp.Desktop/obj/",
+      "outputPath": "/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/nickzoulf/.nuget/NuGet/NuGet.Config"
@@ -1441,8 +1441,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj": {
-              "projectPath": "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj"
+            "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj": {
+              "projectPath": "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj"
             }
           }
         }

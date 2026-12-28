@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj": {}
+    "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj": {}
   },
   "projects": {
-    "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj": {
+    "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj",
+        "projectUniqueName": "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj",
         "projectName": "ProgressApp.Core",
-        "projectPath": "/home/nickzoulf/progress app/ProgressApp.Core/ProgressApp.Core.csproj",
+        "projectPath": "/home/nickzoulf/progress_app/ProgressApp.Core/ProgressApp.Core.csproj",
         "packagesPath": "/home/nickzoulf/.nuget/packages/",
-        "outputPath": "/home/nickzoulf/progress app/ProgressApp.Core/obj/",
+        "outputPath": "/home/nickzoulf/progress_app/ProgressApp.Core/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/nickzoulf/.nuget/NuGet/NuGet.Config"

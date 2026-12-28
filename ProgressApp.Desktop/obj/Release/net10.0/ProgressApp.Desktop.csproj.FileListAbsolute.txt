@@ -1,88 +1,89 @@
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.csproj.AssemblyReference.cache
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/Avalonia/Resources.Inputs.cache
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.GeneratedMSBuildEditorConfig.editorconfig
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.AssemblyInfoInputs.cache
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.AssemblyInfo.cs
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.csproj.CoreCompileInputs.cache
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.deps.json
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.runtimeconfig.json
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Base.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Controls.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.DesignerSupport.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Dialogs.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Markup.Xaml.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Markup.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Metal.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.MicroCom.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.OpenGL.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Vulkan.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Desktop.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Fonts.Inter.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.FreeDesktop.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.FreeDesktop.AtSpi.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.HarfBuzz.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Native.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Remote.Protocol.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Skia.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Themes.Fluent.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Win32.Automation.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Win32.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.X11.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/HarfBuzzSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/MicroCom.Runtime.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/SkiaSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/Tmds.DBus.Protocol.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/av_libglesv2.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/av_libglesv2.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/av_libglesv2.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libAvaloniaNative.dylib
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-loongarch64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-loongarch64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-riscv64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-x64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-riscv64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x64/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x86/native/libHarfBuzzSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libHarfBuzzSharp.dylib
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libHarfBuzzSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libHarfBuzzSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libHarfBuzzSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libHarfBuzzSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libHarfBuzzSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libHarfBuzzSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-bionic-arm64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-bionic-x64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-loongarch64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-loongarch64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-riscv64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-x64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-riscv64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x64/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x86/native/libSkiaSharp.so
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libSkiaSharp.dylib
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libSkiaSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libSkiaSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libSkiaSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libSkiaSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libSkiaSharp.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libSkiaSharp.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Core.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Core.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/Progress.B468BF1D.Up2Date
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/refint/ProgressApp.Desktop.dll
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.pdb
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.genruntimeconfig.cache
-/home/nickzoulf/progress app/ProgressApp.Desktop/obj/Release/net10.0/ref/ProgressApp.Desktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.csproj.AssemblyReference.cache
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/Avalonia/Resources.Inputs.cache
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.GeneratedMSBuildEditorConfig.editorconfig
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.AssemblyInfoInputs.cache
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.AssemblyInfo.cs
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.csproj.CoreCompileInputs.cache
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.sourcelink.json
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.deps.json
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.runtimeconfig.json
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Desktop.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Base.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Controls.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.DesignerSupport.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Dialogs.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Markup.Xaml.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Markup.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Metal.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.MicroCom.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.OpenGL.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Vulkan.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Desktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Fonts.Inter.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.FreeDesktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.FreeDesktop.AtSpi.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.HarfBuzz.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Native.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Remote.Protocol.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Skia.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Themes.Fluent.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Win32.Automation.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.Win32.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Avalonia.X11.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/HarfBuzzSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/MicroCom.Runtime.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/SkiaSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/Tmds.DBus.Protocol.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/av_libglesv2.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/av_libglesv2.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/av_libglesv2.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libAvaloniaNative.dylib
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-loongarch64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-loongarch64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-riscv64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-x64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-riscv64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x64/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x86/native/libHarfBuzzSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libHarfBuzzSharp.dylib
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libHarfBuzzSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libHarfBuzzSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libHarfBuzzSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libHarfBuzzSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libHarfBuzzSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libHarfBuzzSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-arm64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-bionic-arm64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-bionic-x64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-loongarch64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-arm64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-loongarch64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-riscv64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-musl-x64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-riscv64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x64/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/linux-x86/native/libSkiaSharp.so
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/osx/native/libSkiaSharp.dylib
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libSkiaSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-arm64/native/libSkiaSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libSkiaSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x64/native/libSkiaSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libSkiaSharp.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/runtimes/win-x86/native/libSkiaSharp.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Core.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/bin/Release/net10.0/ProgressApp.Core.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/Progress.B468BF1D.Up2Date
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/refint/ProgressApp.Desktop.dll
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.pdb
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ProgressApp.Desktop.genruntimeconfig.cache
+/home/nickzoulf/progress_app/ProgressApp.Desktop/obj/Release/net10.0/ref/ProgressApp.Desktop.dll

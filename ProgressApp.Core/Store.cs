@@ -14,6 +14,13 @@ public class Store
         Directory.CreateDirectory(folder);
         _file = Path.Combine(folder, "data.json");
         Data = Load();
+
+        // Notes written before there were several of them
+        if (!string.IsNullOrWhiteSpace(Data.Notes))
+        {
+            Data.NoteList.Add(new Note { Text = Data.Notes });
+            Data.Notes = "";
+        }
     }
 
     private AppData Load()

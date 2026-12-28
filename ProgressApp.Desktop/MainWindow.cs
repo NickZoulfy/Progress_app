@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using ProgressApp.Core;
@@ -14,6 +15,13 @@ public class MainWindow : Window
     private readonly DispatcherTimer _noteTimer = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private readonly Grid _columns = new();
     private readonly Grid _left = new();
+    private readonly Grid _middle = new();
+    private readonly Grid _right = new();
+    private readonly Panel _root = new();
+    private readonly WorkoutOverlay _workout;
+    private readonly DockPanel _page = new();
+    private readonly Border _allNotes = new() { Margin = new Thickness(Gap), IsVisible = false };
+    private readonly NotesView _notes;
 
     public MainWindow()
     {
@@ -26,35 +34,93 @@ public class MainWindow : Window
         Width = 1200;
         Height = 750;
         MinWidth = 900;
-        MinHeight = 560;
+        MinHeight = 720;
         Background = Ui.Background;
 
-        // Left column: clock above notes
-        AddRow(_left, Size(data.LeftRows, 0, 1), 120);
-        _left.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
-        AddRow(_left, Size(data.LeftRows, 1, 2), 200);
-        Place(_left, Ui.Card("Clock", new ClockView()), row: 0);
-        Place(_left, Splitter(GridResizeDirection.Rows), row: 1);
-        Place(_left, Ui.Card("Notes", Notes()), row: 2);
+        _notes = new NotesView(data.NoteList, _store.Save, SaveSoon, false, () => ShowAllNotes(true));
 
-        // Three columns: left, goals, gym
+        // Left column: clock, streaks, notes
+        AddRow(_left, Size(data.LeftSizes, 0, 1), 170);
+        _left.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
+        AddRow(_left, Size(data.LeftSizes, 1, 1.7), 230);
+        _left.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
+        AddRow(_left, Size(data.LeftSizes, 2, 1.3), 120);
+        Place(_left, Ui.Frame(new ClockView()), row: 0);
+        Place(_left, Splitter(GridResizeDirection.Rows), row: 1);
+        Place(_left, Ui.Card("Streaks", new StreakView(data.Streaks, _store.Save)), row: 2);
+        Place(_left, Splitter(GridResizeDirection.Rows), row: 3);
+        Place(_left, Ui.Card("Notes", _notes), row: 4);
+
+        var goals = new GoalList(data.Goals, _store.Save);
+
+        // Middle column: goals, reading, sleep
+        var reading = new ReadingView(data.Reading, _store.Save);
+        AddRow(_middle, Size(data.MiddleSizes, 0, 1.1), 180);
+        _middle.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
+        AddRow(_middle, Size(data.MiddleSizes, 1, 0.8), 200);
+        _middle.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
+        AddRow(_middle, Size(data.MiddleSizes, 2, 1.1), 230);
+        Place(_middle, Ui.Card("Goal tracker", goals), row: 0);
+        Place(_middle, Splitter(GridResizeDirection.Rows), row: 1);
+        Place(_middle, Ui.Card(BookTitle(), reading), row: 2);
+        Place(_middle, Splitter(GridResizeDirection.Rows), row: 3);
+        Place(_middle, Ui.Card("Sleep", new SleepView(data.Sleep, _store.Save)), row: 4);
+
+        // Right column: gym above habits
+        var habits = new HabitsView(data.Habits, _store.Save);
+        _workout = new WorkoutOverlay(data.Workouts, _store.Save);
+        var gym = new GymView();
+        var gymTile = Ui.Card("Gym", gym);
+        gym.AddPressed += () => _workout.Open(gymTile, gym.Circle, _root);
+        AddRow(_right, Size(data.RightRows, 0, 1), 220);
+        _right.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
+        AddRow(_right, Size(data.RightRows, 1, 1), 180);
+        Place(_right, gymTile, row: 0);
+        Place(_right, Splitter(GridResizeDirection.Rows), row: 1);
+        Place(_right, Ui.Card("Habits", habits, habits.Counter), row: 2);
+
+        // Three columns: left, middle, right
         AddColumn(_columns, Size(data.Columns, 0, 1));
         _columns.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(Gap)));
         AddColumn(_columns, Size(data.Columns, 1, 1.3));
         _columns.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(Gap)));
         AddColumn(_columns, Size(data.Columns, 2, 1.3));
 
-        var goals = new GoalList(data.Goals, _store.Save, "New goal", "", 1);
-        var gym = new GoalList(data.Gym, _store.Save, "Exercise, e.g. Bench press", "kg", 2.5);
-
         Place(_columns, _left, column: 0);
         Place(_columns, Splitter(GridResizeDirection.Columns), column: 1);
-        Place(_columns, Ui.Card("Goal tracker", goals), column: 2);
+        Place(_columns, _middle, column: 2);
         Place(_columns, Splitter(GridResizeDirection.Columns), column: 3);
-        Place(_columns, Ui.Card("Gym goals", gym), column: 4);
+        Place(_columns, _right, column: 4);
 
         _columns.Margin = new Thickness(Gap);
-        Content = _columns;
+
+        // Empty for now: tabs and time come later
+        var topBar = new Border
+        {
+            Height = 40,
+            Margin = new Thickness(Gap, Gap, Gap, 0),
+            Background = Ui.Tile,
+            BorderBrush = Ui.Line,
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(14)
+        };
+        DockPanel.SetDock(topBar, Dock.Top);
+
+        _page.Children.Add(topBar);
+        _page.Children.Add(_columns);
+
+        _root.Children.Add(_page);
+        _root.Children.Add(_allNotes);
+        _root.Children.Add(_workout); // on top of everything
+        Content = _root;
+
+        // Esc leaves the full notes view
+        KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape) return;
+            if (_workout.IsVisible) _workout.Close();
+            else if (_allNotes.IsVisible) ShowAllNotes(false);
+        };
 
         _noteTimer.Tick += (_, _) =>
         {
@@ -64,24 +130,46 @@ public class MainWindow : Window
         Closing += (_, _) => SaveAll();
     }
 
-    private TextBox Notes()
+    // The reading tile's title is the book name, typed straight into it
+    private TextBox BookTitle()
     {
-        var box = new TextBox
+        var box = Ui.Bare(new TextBox
         {
-            Text = _store.Data.Notes,
-            PlaceholderText = "Write anything...",
-            AcceptsReturn = true,
-            TextWrapping = TextWrapping.Wrap,
-            MinWidth = 0
-        };
-        // Saves shortly after you stop typing
+            Text = _store.Data.Reading.Book,
+            PlaceholderText = "Book name",
+            FontSize = 16,
+            FontWeight = FontWeight.Bold
+        });
         box.TextChanged += (_, _) =>
         {
-            _store.Data.Notes = box.Text ?? "";
-            _noteTimer.Stop();
-            _noteTimer.Start();
+            _store.Data.Reading.Book = box.Text ?? "";
+            SaveSoon();
         };
         return box;
+    }
+
+    // Saves shortly after you stop typing
+    private void SaveSoon()
+    {
+        _noteTimer.Stop();
+        _noteTimer.Start();
+    }
+
+    // Covers the whole window with every note, or goes back to the tiles
+    private void ShowAllNotes(bool show)
+    {
+        if (show)
+        {
+            var all = new NotesView(_store.Data.NoteList, _store.Save, SaveSoon, true, () => ShowAllNotes(false));
+            _allNotes.Child = Ui.Card("Notes", all);
+        }
+        else
+        {
+            _allNotes.Child = null;
+            _notes.Refresh();
+        }
+        _allNotes.IsVisible = show;
+        _page.IsVisible = !show;
     }
 
     private void SaveAll()
@@ -89,7 +177,11 @@ public class MainWindow : Window
         var columns = _columns.ColumnDefinitions;
         var rows = _left.RowDefinitions;
         _store.Data.Columns = new[] { columns[0].Width.Value, columns[2].Width.Value, columns[4].Width.Value };
-        _store.Data.LeftRows = new[] { rows[0].Height.Value, rows[2].Height.Value };
+        _store.Data.LeftSizes = new[] { rows[0].Height.Value, rows[2].Height.Value, rows[4].Height.Value };
+        var middle = _middle.RowDefinitions;
+        var right = _right.RowDefinitions;
+        _store.Data.RightRows = new[] { right[0].Height.Value, right[2].Height.Value };
+        _store.Data.MiddleSizes = new[] { middle[0].Height.Value, middle[2].Height.Value, middle[4].Height.Value };
         _store.Save();
     }
 
