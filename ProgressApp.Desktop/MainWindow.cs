@@ -14,6 +14,7 @@ public class MainWindow : Window
     private readonly Store _store;
     private readonly DispatcherTimer _noteTimer = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private readonly Grid _columns = new();
+    private readonly Grid _best = new();
     private readonly Grid _left = new();
     private readonly Grid _middle = new();
     private readonly Grid _right = new();
@@ -42,12 +43,13 @@ public class MainWindow : Window
         // Left column: clock, streaks, notes
         AddRow(_left, Size(data.LeftSizes, 0, 1), 170);
         _left.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
-        AddRow(_left, Size(data.LeftSizes, 1, 1.7), 230);
+        AddRow(_left, Size(data.LeftSizes, 1, 1.7), 290);
         _left.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
         AddRow(_left, Size(data.LeftSizes, 2, 1.3), 120);
         Place(_left, Ui.Frame(new ClockView()), row: 0);
         Place(_left, Splitter(GridResizeDirection.Rows), row: 1);
-        Place(_left, Ui.Card("Streaks", new StreakView(data.Streaks, _store.Save)), row: 2);
+        var streaks = new StreakView(data.Streaks, _store.Save);
+        Place(_left, Ui.Card("Streaks", streaks, streaks.AddButton), row: 2);
         Place(_left, Splitter(GridResizeDirection.Rows), row: 3);
         Place(_left, Ui.Card("Notes", _notes), row: 4);
 
@@ -68,11 +70,15 @@ public class MainWindow : Window
 
         // Right column: gym above habits
         var habits = new HabitsView(data.Habits, _store.Save);
-        _workout = new WorkoutOverlay(data.Workouts, _store.Save);
-        var gym = new GymView();
-        var gymTile = Ui.Card("Gym", gym);
-        gym.AddPressed += () => _workout.Open(gymTile, gym.Circle, _root);
-        AddRow(_right, Size(data.RightRows, 0, 1), 220);
+        var gym = new GymView(data.Workouts, _store.Save);
+        _workout = new WorkoutOverlay(data.Workouts, () =>
+        {
+            _store.Save();
+            gym.Refresh();
+        });
+        var gymTile = Ui.Card("Gym", gym, gym.AddButton);
+        gym.AddButton.Click += (_, _) => _workout.Open(gymTile, gym.AddButton, _root);
+        AddRow(_right, Size(data.RightRows, 0, 1), 270);
         _right.RowDefinitions.Add(new RowDefinition(new GridLength(Gap)));
         AddRow(_right, Size(data.RightRows, 1, 1), 180);
         Place(_right, gymTile, row: 0);
@@ -94,20 +100,30 @@ public class MainWindow : Window
 
         _columns.Margin = new Thickness(Gap);
 
-        // Empty for now: tabs and time come later
-        var topBar = new Border
-        {
-            Height = 40,
-            Margin = new Thickness(Gap, Gap, Gap, 0),
-            Background = Ui.Tile,
-            BorderBrush = Ui.Line,
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(14)
-        };
-        DockPanel.SetDock(topBar, Dock.Top);
+        // BEST: the inbox on the left, the rest of the space waits for what comes next
+        var email = new EmailView(new Gmail(folder, data.InboxEmail), data.OpenGmailEmail);
+        AddColumn(_best, Size(data.BestColumns, 0, 1));
+        _best.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(Gap)));
+        AddColumn(_best, Size(data.BestColumns, 1, 1.2));
+        Place(_best, Ui.Card("Email", email, email.OpenButton), column: 0);
+        Place(_best, Splitter(GridResizeDirection.Columns), column: 1);
+        _best.Margin = new Thickness(Gap);
+        _best.IsVisible = false;
+
+        // Home and BEST have tiles. The other tabs are empty until we build them.
+        var body = new Panel();
+        body.Children.Add(_columns);
+        body.Children.Add(_best);
+        var topBar = new TopBar(new[] { "Home", "University", "BEST", "Stats" },
+            tab =>
+            {
+                _columns.IsVisible = tab == "Home";
+                _best.IsVisible = tab == "BEST";
+                if (_best.IsVisible) email.Refresh();
+            });
 
         _page.Children.Add(topBar);
-        _page.Children.Add(_columns);
+        _page.Children.Add(body);
 
         _root.Children.Add(_page);
         _root.Children.Add(_allNotes);
@@ -182,6 +198,8 @@ public class MainWindow : Window
         var right = _right.RowDefinitions;
         _store.Data.RightRows = new[] { right[0].Height.Value, right[2].Height.Value };
         _store.Data.MiddleSizes = new[] { middle[0].Height.Value, middle[2].Height.Value, middle[4].Height.Value };
+        var best = _best.ColumnDefinitions;
+        _store.Data.BestColumns = new[] { best[0].Width.Value, best[2].Width.Value };
         _store.Save();
     }
 

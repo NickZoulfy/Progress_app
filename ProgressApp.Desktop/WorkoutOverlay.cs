@@ -110,10 +110,9 @@ public class WorkoutOverlay : Canvas
     {
         Rect Where(Control c) => new(c.TranslatePoint(default, root) ?? default, c.Bounds.Size);
         _fromPanel = Where(tile);
-        // The circle may be shrunk by its box, so measure both corners
-        var corner = circle.TranslatePoint(default, root) ?? default;
-        var far = circle.TranslatePoint(new Point(circle.Bounds.Width, circle.Bounds.Height), root) ?? default;
-        _fromCircle = new Rect(corner, far);
+        // The big circle starts as a small one on the button
+        var button = Where(circle);
+        _fromCircle = new Rect(button.Center.X - button.Height / 2, button.Y, button.Height, button.Height);
 
         _form.IsVisible = false;
         _closing = false;

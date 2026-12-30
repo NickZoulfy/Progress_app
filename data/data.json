@@ -2,51 +2,69 @@
   "Notes": "",
   "NoteList": [
     {
-      "Id": "22529bfd5e634a4aa69e7815102f9f7b",
+      "Id": "2056d15c970946988f054eda7a5e0d7f",
       "Title": "",
       "Text": "",
       "IsEmpty": true
     },
     {
-      "Id": "6321658e621f4715bba9edbe4b605c1a",
-      "Title": "heyy",
-      "Text": "",
-      "IsEmpty": false
-    },
-    {
-      "Id": "a28afda99eab4f36b9a4c2024f2e92da",
-      "Title": "haihaishaisa",
-      "Text": "",
-      "IsEmpty": false
-    },
-    {
-      "Id": "62b0d1b05d854e9eb07f5e82e9a2e83d",
-      "Title": "omg ",
-      "Text": "",
-      "IsEmpty": false
-    },
-    {
-      "Id": "a5a2cd2fcd2e4fa59f5e8e14d4eae123",
-      "Title": "Test",
-      "Text": "hiii\n",
+      "Id": "22529bfd5e634a4aa69e7815102f9f7b",
+      "Title": "Things to add",
+      "Text": "add to streaks a heatmap calendar\n",
       "IsEmpty": false
     }
   ],
   "Goals": [
     {
-      "Id": "fdf319e3f580493ba8350a7380aeddb3",
-      "Name": "logistics",
-      "Current": 6,
-      "Target": 10,
+      "Id": "91a7c48c10f3479c85811ca988eaebdf",
+      "Name": "Vivaldi handbook",
+      "Current": 0,
+      "Target": 1,
       "Step": 1,
       "Unit": "",
-      "Progress": 0.6
+      "Progress": 0
     },
     {
-      "Id": "e211783a26b7463e9b129b25051f86da",
-      "Name": "be good",
+      "Id": "7c298a351fa24321ab8f279b7e6007ab",
+      "Name": "Logistics folder",
       "Current": 0,
-      "Target": 2,
+      "Target": 1,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0
+    },
+    {
+      "Id": "91a6efadf57a455b9663daea11fc2f45",
+      "Name": "OASA tickets",
+      "Current": 0,
+      "Target": 1,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0
+    },
+    {
+      "Id": "bcf33d7873194bbca7f24e5f649ae52d",
+      "Name": "BEST site settings",
+      "Current": 0,
+      "Target": 1,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0
+    },
+    {
+      "Id": "2b47e822cf2f40ad9257a4d3fe6e1af3",
+      "Name": "Timeline",
+      "Current": 0,
+      "Target": 1,
+      "Step": 1,
+      "Unit": "",
+      "Progress": 0
+    },
+    {
+      "Id": "1598732cb54b4b49bb1ef592bd26cba7",
+      "Name": "Agenta",
+      "Current": 0,
+      "Target": 1,
       "Step": 1,
       "Unit": "",
       "Progress": 0
@@ -54,78 +72,66 @@
   ],
   "Gym": [],
   "Sleep": {
-    "2026-12-29": 6
+    "2026-12-28": 8,
+    "2026-12-29": 9
   },
   "Habits": [
     {
-      "Id": "17d8fe1c18414b26b64ccbba6046bebd",
-      "Name": "pushups",
-      "Done": [
-        "2026-12-29"
-      ]
+      "Id": "f2945e5b32274fb9b584dc2ad01c7938",
+      "Name": "Read a book",
+      "Color": "",
+      "Done": []
     },
     {
-      "Id": "44a6d03f77da4ec8a48979689a6a9cc2",
-      "Name": "boke",
-      "Done": [
-        "2026-12-29"
-      ]
+      "Id": "ced4b781a2804239b3a2cb99bf8d867f",
+      "Name": "Writing",
+      "Color": "",
+      "Done": []
+    },
+    {
+      "Id": "b647326372064e88b5c4ec1ee17264a0",
+      "Name": "Cleaning",
+      "Color": "",
+      "Done": []
     }
   ],
   "Streaks": [
     {
-      "Id": "5a94b581d3f74e1f863fb59fa16d06ce",
-      "Name": "no reels before bed",
-      "Done": [
-        "2026-12-29"
-      ]
+      "Id": "a1a4a412e4d3474e9e212a9e2d0c7110",
+      "Name": "No reels before bed",
+      "Color": "#b09a4e",
+      "Done": []
     },
     {
-      "Id": "23972355cb104bc39786489dd05ef03b",
-      "Name": "heuu",
-      "Done": [
-        "2026-12-29"
-      ]
+      "Id": "8b36d197fdc4465292b38117775a545a",
+      "Name": "Consistency",
+      "Color": "#5575b0",
+      "Done": []
+    },
+    {
+      "Id": "040acdfdfa6a431ea32d5e00d6c12b26",
+      "Name": "LS algs",
+      "Color": "#579168",
+      "Done": []
     }
   ],
   "Reading": {
     "Book": "\u0395\u03C0\u03B9\u03C3\u03C4\u03BF\u03BB\u03B5\u03C2 \u03C3\u03B5 \u03BC\u03B9\u03B1 \u03BD\u03B5\u03B1\u03C1\u03B7 \u03BC\u03B1\u03B8\u03B7\u03BC\u03B1\u03C4\u03B9\u03BA\u03BF",
     "Pages": {
-      "2026-12-29": 15
+      "2026-12-29": 0
     }
   },
-  "Workouts": [
-    {
-      "Id": "417888a15be643b38e4789db67e6ad4c",
-      "Day": "2026-12-29",
-      "Type": "Gym",
-      "Lifts": [
-        {
-          "Name": "pushups",
-          "WeightKg": null,
-          "Reps": [
-            7
-          ]
-        }
-      ],
-      "Name": "",
-      "Minutes": 0,
-      "Tag": ""
-    },
-    {
-      "Id": "c3c624da9e67442eae6dda84d5441b23",
-      "Day": "2026-12-29",
-      "Type": "Exercise",
-      "Lifts": [],
-      "Name": "biciklie",
-      "Minutes": 120,
-      "Tag": "#cycling"
-    }
+  "Workouts": [],
+  "InboxEmail": "nikolaszoulf@gmail.com",
+  "OpenGmailEmail": "nick.zoulfikiaroglou@best-eu.org",
+  "BestColumns": [
+    711,
+    1173
   ],
   "Columns": [
-    524,
-    678,
-    686
+    525,
+    596,
+    755
   ],
   "RightRows": [
     1,
@@ -141,5 +147,5 @@
     0.8,
     1.1
   ],
-  "UpdatedUtc": "2026-12-28T23:45:38.7601242Z"
+  "UpdatedUtc": "2026-12-29T23:44:39.3943625Z"
 }

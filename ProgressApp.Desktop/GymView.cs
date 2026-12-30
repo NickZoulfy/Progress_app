@@ -1,45 +1,111 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
+using ProgressApp.Core;
 
 namespace ProgressApp.Desktop;
 
-// The gym tile: one big round button
-public class GymView : Viewbox
+// Saved workouts on the left, a calendar of colored squares at the bottom
+public class GymView : DockPanel
 {
-    public event Action? AddPressed;
+    private readonly List<Workout> _workouts;
+    private readonly Action _save;
+    private readonly StackPanel _rows = new() { Spacing = 6 };
+    private readonly DayCalendar _calendar;
 
-    public Border Circle { get; }
+    // Sits in the top right corner of the tile
+    public Button AddButton { get; }
 
-    public GymView()
+    public GymView(List<Workout> workouts, Action save)
     {
-        Circle = new Border
-        {
-            Width = 170,
-            Height = 170,
-            CornerRadius = new CornerRadius(85),
-            Background = Ui.Field,
-            BorderBrush = Ui.Accent,
-            BorderThickness = new Thickness(3),
-            Cursor = new Cursor(StandardCursorType.Hand),
-            Child = new TextBlock
-            {
-                Text = "Add a\nworkout",
-                FontSize = 20,
-                FontWeight = FontWeight.Bold,
-                Foreground = Ui.Text,
-                TextAlignment = TextAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
-            }
-        };
-        Circle.PointerEntered += (_, _) => Circle.Background = Ui.Line;
-        Circle.PointerExited += (_, _) => Circle.Background = Ui.Field;
-        Circle.PointerPressed += (_, _) => AddPressed?.Invoke();
+        (_workouts, _save) = (workouts, save);
+        _calendar = new DayCalendar(day => workouts
+            .Where(w => w.Day == day)
+            .Select(w => (Ui.WorkoutColor(w.Type), w.DisplayTitle))
+            .ToList());
+        AddButton = Ui.SmallButton("Add a workout", () => { });
 
-        StretchDirection = Avalonia.Media.StretchDirection.DownOnly;
-        Child = Circle;
+        var list = Ui.Scrolling(_rows);
+        list.Width = 260;
+        list.HorizontalAlignment = HorizontalAlignment.Left;
+
+        SetDock(_calendar, Dock.Bottom);
+        Children.Add(_calendar);
+        Children.Add(list);
+        Refresh();
+
+        // Moves the calendar on if the app stays open past midnight
+        var day = DateTime.Today;
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+        timer.Tick += (_, _) =>
+        {
+            if (day == DateTime.Today) return;
+            day = DateTime.Today;
+            _calendar.InvalidateVisual();
+        };
+        timer.Start();
+    }
+
+    public void Refresh()
+    {
+        _rows.Children.Clear();
+        if (_workouts.Count == 0)
+            _rows.Children.Add(Ui.Label("No workouts yet", color: Ui.Muted));
+
+        // Newest first
+        for (var i = _workouts.Count - 1; i >= 0; i--)
+            _rows.Children.Add(Row(_workouts[i]));
+        _calendar.InvalidateVisual();
+    }
+
+    private Control Row(Workout workout)
+    {
+        var stripe = new Border
+        {
+            Width = 4,
+            CornerRadius = new CornerRadius(2),
+            Background = Ui.WorkoutColor(workout.Type),
+            Margin = new Thickness(0, 2, 8, 2)
+        };
+
+        var date = DateTime.TryParse(workout.Day, CultureInfo.InvariantCulture, out var day)
+            ? day.ToString("ddd d MMM", CultureInfo.InvariantCulture)
+            : workout.Day;
+        var text = new StackPanel();
+        text.Children.Add(Ui.Label(workout.DisplayTitle, 13));
+        text.Children.Add(Ui.Label($"{workout.Type}  •  {date}", 10, Ui.Muted));
+
+        // Deleting takes two clicks
+        var sure = false;
+        Button delete = null!;
+        delete = Ui.SmallButton("×", () =>
+        {
+            if (!sure)
+            {
+                sure = true;
+                delete.Content = "Delete?";
+                return;
+            }
+            _workouts.Remove(workout);
+            _save();
+            Refresh();
+        });
+        delete.Padding = new Thickness(6, 0);
+        delete.LostFocus += (_, _) =>
+        {
+            sure = false;
+            delete.Content = "×";
+        };
+
+        var row = new DockPanel();
+        SetDock(stripe, Dock.Left);
+        SetDock(delete, Dock.Right);
+        row.Children.Add(stripe);
+        row.Children.Add(delete);
+        row.Children.Add(text);
+        return row;
     }
 }

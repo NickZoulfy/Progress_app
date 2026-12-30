@@ -8,21 +8,36 @@ using ProgressApp.Core;
 
 namespace ProgressApp.Desktop;
 
-// Each row: Complete button, current streak, then the habit with its milestone bar
+// Streak rows with their own colors, and a calendar at the bottom
 public class StreakView : DockPanel
 {
-
     private readonly List<Habit> _habits;
     private readonly Action _save;
     private readonly StackPanel _rows = new() { Spacing = 12 };
-    private readonly Control _form; // the blank row, kept so typed text stays
+    private readonly DayCalendar _calendar;
     private DateTime _today = DateTime.Today;
+
+    // Sits in the top right corner of the tile
+    public Button AddButton { get; }
 
     public StreakView(List<Habit> habits, Action save)
     {
         (_habits, _save) = (habits, save);
 
-        _form = BuildForm();
+        // Streaks made before colors existed get one each
+        for (var i = 0; i < habits.Count; i++)
+            if (habits[i].Color == "") habits[i].Color = NextColor(i);
+
+        _calendar = new DayCalendar(day => habits
+            .Where(h => h.Done.Contains(day))
+            .Select(h => (ColorChoice.Brushed(h.Color), h.Name))
+            .ToList());
+
+        AddButton = Ui.SmallButton("Add a streak", () => { });
+        AddButton.Flyout = AddForm();
+
+        SetDock(_calendar, Dock.Bottom);
+        Children.Add(_calendar);
         Children.Add(Ui.Scrolling(_rows));
         Refresh();
 
@@ -35,6 +50,8 @@ public class StreakView : DockPanel
         timer.Start();
     }
 
+    private static string NextColor(int count) => ColorChoice.Palette[count % ColorChoice.Palette.Length];
+
     private void Changed()
     {
         _save();
@@ -45,9 +62,71 @@ public class StreakView : DockPanel
     {
         _today = DateTime.Today;
         _rows.Children.Clear();
+        if (_habits.Count == 0)
+            _rows.Children.Add(Ui.Label("No streaks yet", color: Ui.Muted));
         foreach (var habit in _habits)
             _rows.Children.Add(Row(habit));
-        _rows.Children.Add(_form);
+        _calendar.InvalidateVisual();
+    }
+
+    // The small window under "Add a streak": name and color
+    private Flyout AddForm()
+    {
+        var name = Ui.Blank("New daily habit");
+        name.Width = 160;
+        var colors = new ColorChoice(NextColor(_habits.Count));
+        var flyout = new Flyout();
+
+        void Add()
+        {
+            if (string.IsNullOrWhiteSpace(name.Text)) { name.Focus(); return; }
+            _habits.Add(new Habit { Name = name.Text.Trim(), Color = colors.Selected });
+            name.Text = "";
+            flyout.Hide();
+            Changed();
+        }
+
+        Ui.OnEnter(Add, name);
+
+        var add = Ui.SmallButton("Add", Add);
+        add.HorizontalAlignment = HorizontalAlignment.Right;
+
+        var form = new StackPanel { Spacing = 10 };
+        form.Children.Add(name);
+        form.Children.Add(colors);
+        form.Children.Add(add);
+        flyout.Content = form;
+        flyout.Opened += (_, _) => name.Focus();
+        return flyout;
+    }
+
+    // The colored dot; click it to change the color
+    private Button ColorDot(Habit habit)
+    {
+        var flyout = new Flyout();
+        flyout.Content = new ColorChoice(habit.Color, hex =>
+        {
+            habit.Color = hex;
+            flyout.Hide();
+            Changed();
+        });
+
+        var dot = new Button
+        {
+            Content = new Border
+            {
+                Width = 12,
+                Height = 12,
+                CornerRadius = new CornerRadius(6),
+                Background = ColorChoice.Brushed(habit.Color)
+            },
+            Background = Brushes.Transparent,
+            Padding = new Thickness(3),
+            VerticalAlignment = VerticalAlignment.Center,
+            Flyout = flyout
+        };
+        ToolTip.SetTip(dot, "Change color");
+        return dot;
     }
 
     private Control Row(Habit habit)
@@ -55,6 +134,7 @@ public class StreakView : DockPanel
         var done = habit.IsDone(_today);
         var streak = habit.Streak(_today);
         var next = Habit.NextMilestone(streak);
+        var color = ColorChoice.Brushed(habit.Color);
 
         // Pressing it again undoes a mistake
         var complete = Ui.SmallButton(done ? "Done ✓" : "Complete", () =>
@@ -67,76 +147,61 @@ public class StreakView : DockPanel
         complete.FontSize = 12;
         complete.Padding = new Thickness(4, 6);
         complete.VerticalAlignment = VerticalAlignment.Center;
-        if (done) complete.Foreground = Ui.Accent;
+        if (done) complete.Foreground = color;
 
-        var number = Ui.Label(streak.ToString(), 30, done ? Ui.Accent : Ui.Text, bold: true);
+        var number = Ui.Label(streak.ToString(), 30, done ? color : Ui.Text, bold: true);
         number.MinWidth = 40;
         number.TextAlignment = TextAlignment.Center;
         number.Margin = new Thickness(4, 0, 6, 0);
 
-        var delete = Ui.SmallButton("×", () => { _habits.Remove(habit); Changed(); });
+        // Deleting takes two clicks
+        var sure = false;
+        Button delete = null!;
+        delete = Ui.SmallButton("×", () =>
+        {
+            if (!sure)
+            {
+                sure = true;
+                delete.Content = "Delete?";
+                return;
+            }
+            _habits.Remove(habit);
+            Changed();
+        });
+        delete.Padding = new Thickness(6, 0);
         delete.VerticalAlignment = VerticalAlignment.Center;
-        delete.Margin = new Thickness(8, 0, 0, 0);
+        delete.LostFocus += (_, _) =>
+        {
+            sure = false;
+            delete.Content = "×";
+        };
 
-        // Name, bar and text are stacked so long names have room
+        var dot = ColorDot(habit);
+        var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        title.Children.Add(dot);
+        title.Children.Add(Ui.Label(habit.Name, 13));
+
         var middle = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        middle.Children.Add(Ui.Label(habit.Name, 13));
+        middle.Children.Add(title);
         middle.Children.Add(new ProgressBar
         {
             Maximum = next,
             Value = streak,
             MinWidth = 0,
             Height = 6,
-            Foreground = Ui.Accent,
+            Foreground = color,
             Background = Ui.Line
         });
         middle.Children.Add(Ui.Label($"{next - streak} to go for {next}", 11, Ui.Muted));
 
         var row = new DockPanel();
-        DockPanel.SetDock(complete, Dock.Left);
-        DockPanel.SetDock(number, Dock.Left);
-        DockPanel.SetDock(delete, Dock.Right);
+        SetDock(complete, Dock.Left);
+        SetDock(number, Dock.Left);
+        SetDock(delete, Dock.Right);
         row.Children.Add(complete);
         row.Children.Add(number);
         row.Children.Add(delete);
         row.Children.Add(middle);
-        return row;
-    }
-
-    // The blank row under the last streak, laid out like the others
-    private Control BuildForm()
-    {
-        var name = Ui.Blank("New daily habit");
-
-        void Add()
-        {
-            if (string.IsNullOrWhiteSpace(name.Text)) return;
-            _habits.Add(new Habit { Name = name.Text.Trim() });
-            name.Text = "";
-            Changed();
-            // Ready for the next one
-            Dispatcher.UIThread.Post(() => { name.Focus(); name.BringIntoView(); });
-        }
-
-        Ui.OnEnter(Add, name);
-
-        var button = Ui.SmallButton("Add", Add);
-        button.Width = 80;
-        button.FontSize = 12;
-        button.Padding = new Thickness(4, 6);
-        button.VerticalAlignment = VerticalAlignment.Center;
-
-        var number = Ui.Label("0", 30, Ui.Line, bold: true);
-        number.MinWidth = 40;
-        number.TextAlignment = TextAlignment.Center;
-        number.Margin = new Thickness(4, 0, 6, 0);
-
-        var row = new DockPanel();
-        DockPanel.SetDock(button, Dock.Left);
-        DockPanel.SetDock(number, Dock.Left);
-        row.Children.Add(button);
-        row.Children.Add(number);
-        row.Children.Add(name);
         return row;
     }
 }

@@ -16,6 +16,18 @@ public static class Ui
     public static readonly IBrush Muted = Brush.Parse("#9a9a9a");
     public static readonly IBrush Accent = Brush.Parse("#89b4fa");
 
+    // Workout colors, kept soft
+    public static readonly IBrush GymRed = Brush.Parse("#a85660");
+    public static readonly IBrush HomeBlue = Brush.Parse("#5575b0");
+    public static readonly IBrush ExerciseGreen = Brush.Parse("#579168");
+
+    public static IBrush WorkoutColor(string type) => type switch
+    {
+        "Gym" => GymRed,
+        "Home workout" => HomeBlue,
+        _ => ExerciseGreen
+    };
+
     public static TextBlock Label(string text, double size = 13, IBrush? color = null, bool bold = false) => new()
     {
         Text = text,

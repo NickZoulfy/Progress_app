@@ -84,8 +84,10 @@ public class WorkoutForm : DockPanel
     // Any number of exercises, each with weight, sets and reps per set
     private Action Strength(StackPanel fields)
     {
+        var title = Ui.Blank("Workout title (optional), e.g. Push day");
         var blocks = new StackPanel { Spacing = 10 };
         var another = Ui.SmallButton("+ Another exercise", () => AddBlock(blocks));
+        fields.Children.Add(title);
         fields.Children.Add(blocks);
         fields.Children.Add(another);
         AddBlock(blocks);
@@ -96,7 +98,7 @@ public class WorkoutForm : DockPanel
             var lifts = _lifts.Select(read => read()).OfType<Lift>().ToList();
             if (_wrong) return;
             if (lifts.Count == 0) { _hint.Text = "Type an exercise name"; return; }
-            _done(new Workout { Type = _type, Day = Today, Lifts = lifts });
+            _done(new Workout { Type = _type, Day = Today, Title = title.Text?.Trim() ?? "", Lifts = lifts });
         };
     }
 

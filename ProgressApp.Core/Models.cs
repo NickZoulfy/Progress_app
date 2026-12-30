@@ -20,6 +20,9 @@ public class Habit
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
     public string Name { get; set; } = "";
 
+    // Chosen color like "#a85660" (used by streaks)
+    public string Color { get; set; } = "";
+
     // Days it was ticked, like "2026-12-29"
     public HashSet<string> Done { get; set; } = new();
 
@@ -97,6 +100,15 @@ public class Workout
     public string Day { get; set; } = "";   // like "2026-12-29"
     public string Type { get; set; } = "";  // "Gym", "Home workout" or "Exercise"
 
+    // Optional name for a gym or home workout
+    public string Title { get; set; } = "";
+
+    // What the list shows
+    public string DisplayTitle =>
+        !string.IsNullOrWhiteSpace(Title) ? Title
+        : !string.IsNullOrWhiteSpace(Name) ? Name
+        : string.Join(", ", Lifts.Select(l => l.Name));
+
     // Gym and home workouts
     public List<Lift> Lifts { get; set; } = new();
 
@@ -127,7 +139,12 @@ public class AppData
 
     public List<Workout> Workouts { get; set; } = new();
 
+    // The inbox shown in the BEST tab, and the account the Open Gmail button opens
+    public string InboxEmail { get; set; } = "nikolaszoulf@gmail.com";
+    public string OpenGmailEmail { get; set; } = "nick.zoulfikiaroglou@best-eu.org";
+
     // Tile sizes, as proportions
+    public double[] BestColumns { get; set; } = { 1, 1.2 };
     public double[] Columns { get; set; } = { 1, 1.3, 1.3 };
     public double[] RightRows { get; set; } = { 1, 1 };
     public double[] LeftSizes { get; set; } = { 1, 1.6, 2 };
